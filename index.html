@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Наша история ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Comfortaa', cursive;
+    background: #fdf2e9;
+    color: #5c4a42;
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.6;
+    position: relative;
+  }
+
+  .rats-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .rats-bg svg {
+    position: absolute;
+    display: block;
+  }
+
+  .dots-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(#f2c9c0 1.6px, transparent 1.6px);
+    background-size: 30px 30px;
+    opacity: 0.55;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 20px 100px;
+    padding-top: max(48px, env(safe-area-inset-top));
+    padding-bottom: max(100px, env(safe-area-inset-bottom));
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 400;
+    color: #d16a8a;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .header .sub {
+    font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+    color: #a8867a;
+    letter-spacing: 1px;
+  }
+
+  .columns-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  .column-title {
+    font-size: 0.72rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a8867a;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed #f2c9c0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 6px 0 #f2c9c0;
+    border: 1px solid #fae0d8;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    background: #f7e3dc;
+  }
+
+  .photo-caption {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.15rem;
+    color: #d16a8a;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .event-card {
+    justify-content: center;
+  }
+
+  .event-date {
+    font-family: 'Marck Script', cursive;
+    font-size: 1.3rem;
+    color: #d16a8a;
+    margin-bottom: 8px;
+  }
+
+  .event-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .event-text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #6b544a;
+  }
+
+  .event-text strong {
+    color: #d16a8a;
+    font-weight: 600;
+  }
+
+  .event-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    margin-top: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #f7e3dc;
+  }
+
+  .final {
+    text-align: center;
+    margin-top: 40px;
+    padding: 28px 20px;
+    background: #fff;
+    border-radius: 20px;
+    border: 2px solid #f2c9c0;
+    box-shadow: 0 8px 0 #f2c9c0;
+  }
+
+  .final p {
+    font-family: 'Marck Script', cursive;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: #d16a8a;
+    line-height: 1.4;
+  }
+
+  .final .sign {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #a8867a;
+    line-height: 1.5;
+  }
+
+  /* Кнопка музыки */
+  .music-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 10;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid #d16a8a;
+    background: #fff;
+    color: #d16a8a;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #f2c9c0;
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .music-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .music-btn.playing {
+    background: #d16a8a;
+    color: #fff;
+  }
+
+  @media (max-width: 700px) {
+    .columns-head {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .columns-head .column-title:last-child {
+      display: none;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .music-btn {
+      right: 14px;
+      bottom: 14px;
+      width: 48px;
+      height: 48px;
+      font-size: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Фоновые крысы -->
+<div class="rats-bg" aria-hidden="true">
+
+  <svg style="top: 1%; left: 1%; width: 130px; height: 92px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f1" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#cfc7bf"/><stop offset="60%" stop-color="#a89e94"/><stop offset="100%" stop-color="#7d7268"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f1)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d8cfc7" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f1)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#a89e94" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#a89e94" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 2%; right: 1%; width: 115px; height: 81px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f2" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d6cec6"/><stop offset="60%" stop-color="#b0a69c"/><stop offset="100%" stop-color="#857a70"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f2)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#ddd5cd" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f2)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#b0a69c" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#b0a69c" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 18%; left: 0%; width: 95px; height: 67px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f3" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#c8c0b8"/><stop offset="60%" stop-color="#9e948a"/><stop offset="100%" stop-color="#726860"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f3)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d0c8c0" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f3)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#9e948a" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#9e948a" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 20%; right: 0%; width: 105px; height: 74px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f4" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d2cac2"/><stop offset="60%" stop-color="#aca298"/><stop offset="100%" stop-color="#80766c"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f4)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d9d1c9" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f4)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#aca298" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#aca298" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 40%; left: 1%; width: 85px; height: 60px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f5" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#cbc3bb"/><stop offset="60%" stop-color="#a1978d"/><stop offset="100%" stop-color="#766c62"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f5)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d3cbc3" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f5)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#a1978d" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#a1978d" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 42%; right: 1%; width: 95px; height: 67px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f6" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d4ccc4"/><stop offset="60%" stop-color="#aea49a"/><stop offset="100%" stop-color="#82786e"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f6)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#dbd3cb" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f6)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#aea49a" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#aea49a" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 62%; left: 0%; width: 100px; height: 71px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f7" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#cfc7bf"/><stop offset="60%" stop-color="#a89e94"/><stop offset="100%" stop-color="#7d7268"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f7)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d8cfc7" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f7)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#a89e94" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#a89e94" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 64%; right: 0%; width: 110px; height: 78px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f8" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d6cec6"/><stop offset="60%" stop-color="#b0a69c"/><stop offset="100%" stop-color="#857a70"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f8)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#ddd5cd" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f8)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#b0a69c" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#b0a69c" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="bottom: 2%; left: 2%; width: 120px; height: 85px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f9" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#c8c0b8"/><stop offset="60%" stop-color="#9e948a"/><stop offset="100%" stop-color="#726860"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f9)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d0c8c0" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f9)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#9e948a" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#9e948a" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="bottom: 1%; right: 2%; width: 125px; height: 88px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f10" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d2cac2"/><stop offset="60%" stop-color="#aca298"/><stop offset="100%" stop-color="#80766c"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f10)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d9d1c9" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f10)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#aca298" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#aca298" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 8%; left: 48%; width: 80px; height: 57px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f11" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#cbc3bb"/><stop offset="60%" stop-color="#a1978d"/><stop offset="100%" stop-color="#766c62"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f11)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d3cbc3" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f11)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#a1978d" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#a1978d" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 30%; left: 47%; width: 75px; height: 53px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f12" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d4ccc4"/><stop offset="60%" stop-color="#aea49a"/><stop offset="100%" stop-color="#82786e"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f12)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#dbd3cb" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f12)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#aea49a" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#aea49a" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 52%; left: 48%; width: 70px; height: 50px;" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f13" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#cfc7bf"/><stop offset="60%" stop-color="#a89e94"/><stop offset="100%" stop-color="#7d7268"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f13)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#d8cfc7" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f13)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#a89e94" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#a89e94" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+  <svg style="top: 75%; left: 47%; width: 85px; height: 60px; transform: scaleX(-1);" viewBox="0 0 120 85" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="f14" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d6cec6"/><stop offset="60%" stop-color="#b0a69c"/><stop offset="100%" stop-color="#857a70"/></radialGradient></defs>
+    <ellipse cx="60" cy="78" rx="42" ry="5" fill="#e8c4c0" opacity="0.5"/>
+    <path d="M18 58 Q4 62 8 74 Q12 80 20 76" stroke="#b89a8a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="34" cy="70" rx="11" ry="6" fill="#8a7e74"/><ellipse cx="34" cy="74" rx="11" ry="3" fill="#6e6259"/>
+    <ellipse cx="55" cy="52" rx="34" ry="22" fill="url(#f14)"/>
+    <ellipse cx="58" cy="60" rx="22" ry="11" fill="#ddd5cd" opacity="0.7"/>
+    <ellipse cx="76" cy="69" rx="8" ry="5" fill="#8a7e74"/><ellipse cx="76" cy="73" rx="8" ry="3" fill="#6e6259"/>
+    <ellipse cx="88" cy="40" rx="18" ry="15" fill="url(#f14)"/>
+    <ellipse cx="101" cy="46" rx="9" ry="7" fill="#c9beb4"/>
+    <ellipse cx="80" cy="26" rx="7" ry="9" fill="#b0a69c" transform="rotate(-20 80 26)"/>
+    <ellipse cx="80" cy="27" rx="4" ry="6" fill="#e8a8bc" transform="rotate(-20 80 27)"/>
+    <ellipse cx="94" cy="25" rx="7" ry="9" fill="#b0a69c" transform="rotate(15 94 25)"/>
+    <ellipse cx="94" cy="26" rx="4" ry="6" fill="#e8a8bc" transform="rotate(15 94 26)"/>
+    <circle cx="92" cy="38" r="3" fill="#2a201c"/><circle cx="93" cy="37" r="1" fill="#fff"/>
+    <circle cx="108" cy="45" r="2.5" fill="#e88aa8"/>
+    <path d="M106 48 L116 46 M106 50 L117 52 M104 52 L114 58" stroke="#7d7268" stroke-width="1" stroke-linecap="round"/>
+  </svg>
+
+</div>
+
+<div class="dots-bg"></div>
+
+<div class="container">
+  <div class="header">
+    <h1>я люблю тебя, баба</h1>
+    <div class="sub">наша история по датам</div>
+  </div>
+
+  <div class="columns-head">
+    <div class="column-title">наши фото</div>
+    <div class="column-title">что было в мире</div>
+  </div>
+
+  <!-- 1 -->
+  <div class="row">
+    <div class="card photo-card">
+      <img src="photo1.jpg" alt="12 ноября 2025">
+      <div class="photo-caption">12 ноября 2025 — знакомство</div>
+    </div>
+    <div class="card event-card">
+      <div class="event-date">12 ноября 2025</div>
+      <div class="event-icon">💥</div>
+      <div class="event-text">
+        В Нью-Дели <strong>взорвался автомобиль у Красного форта</strong>. Власти Индии назвали это терактом.
+      </div>
+      <img class="event-img" src="event1.jpg" alt="12 ноября 2025">
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="row">
+    <div class="card photo-card">
+      <img src="photo2.jpg" alt="20 ноября 2025">
+      <div class="photo-caption">20 ноября 2025 — первая встреча</div>
+    </div>
+    <div class="card event-card">
+      <div class="event-date">20 ноября 2025</div>
+      <div class="event-icon">🔥</div>
+      <div class="event-text">
+        На климатическом саммите <strong>COP30 в Бразилии вспыхнул пожар</strong> — делегации 190 стран эвакуировали.
+      </div>
+      <img class="event-img" src="event2.jpg" alt="20 ноября 2025">
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="row">
+    <div class="card photo-card">
+      <img src="photo3.jpg" alt="25 января 2026">
+      <div class="photo-caption">25 января 2026 — начало отношений</div>
+    </div>
+    <div class="card event-card">
+      <div class="event-date">25 января 2026</div>
+      <div class="event-icon">❄️</div>
+      <div class="event-text">
+        <strong>Снежный шторм накрыл 40 штатов США</strong>, отменили почти 15 тысяч рейсов. Половина страны в чрезвычайном положении.
+      </div>
+      <img class="event-img" src="event3.jpg" alt="25 января 2026">
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="row">
+    <div class="card photo-card">
+      <img src="photo4.jpg" alt="2 мая 2026">
+      <div class="photo-caption">2 мая 2026 — впервые у тебя в гостях</div>
+    </div>
+    <div class="card event-card">
+      <div class="event-date">2 мая 2026</div>
+      <div class="event-icon">🏊‍♀️</div>
+      <div class="event-text">
+        <strong>Российские синхронистки взяли золото и серебро</strong> на Кубке мира в Китае. В тот же день Трамп объявил Конгрессу об окончании войны в Иране.
+      </div>
+      <img class="event-img" src="event4.jpg" alt="2 мая 2026">
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="row">
+    <div class="card photo-card">
+      <img src="photo5.jpg" alt="7 октября 2026">
+      <div class="photo-caption">7 октября 2026 — тату в твою честь</div>
+    </div>
+    <div class="card event-card">
+      <div class="event-date">7 октября 2026</div>
+      <div class="event-icon">🧪</div>
+      <div class="event-text">
+        <strong>Нобелевскую премию по химии</strong> вручили за открытие нелинейных эффектов и автокатализа.
+      </div>
+      <img class="event-img" src="event5.jpg" alt="7 октября 2026">
+    </div>
+  </div>
+
+  <div class="final">
+    <p>и это только начало.<br>продолжение следует…</p>
+    <div class="sign">
+      с любовью, Ваня<br>
+      самый крутой · самый красивый · самый умный · самый смешной · самый харизматичный
+    </div>
+  </div>
+</div>
+
+<!-- Аудио и кнопка -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<button class="music-btn" id="musicBtn" aria-label="Включить или выключить музыку" title="Музыка">🔇</button>
+
+<script>
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+
+  // Громкость (0.0 – 1.0)
+  music.volume = 0.35;
+
+  let started = false;
+
+  function playMusic() {
+    music.play().then(() => {
+      btn.textContent = '🔊';
+      btn.classList.add('playing');
+    }).catch(() => {
+      // Браузер не разрешил — ждём следующего клика
+    });
+  }
+
+  function stopMusic() {
+    music.pause();
+    btn.textContent = '🔇';
+    btn.classList.remove('playing');
+  }
+
+  // Автозапуск при первом касании/клике по странице
+  function firstInteraction() {
+    if (started) return;
+    started = true;
+    playMusic();
+    document.removeEventListener('click', firstInteraction);
+    document.removeEventListener('touchstart', firstInteraction);
+    document.removeEventListener('keydown', firstInteraction);
+  }
+
+  document.addEventListener('click', firstInteraction);
+  document.addEventListener('touchstart', firstInteraction, { passive: true });
+  document.addEventListener('keydown', firstInteraction);
+
+  // Кнопка вкл/выкл
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); // чтобы не сработал первый клик по странице
+    if (music.paused) {
+      started = true;
+      playMusic();
+    } else {
+      stopMusic();
+    }
+  });
+</script>
+
+</body>
+</html>
